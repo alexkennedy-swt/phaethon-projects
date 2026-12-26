@@ -92,6 +92,9 @@ class Board():
         for cell in self.board:
                     if cell.GetRow() == row and cell.GetColumn() == column:
                         self.board[self.board.index(cell)].ChangePiece(piece)
+    def GetLastTurnWithTake(self):
+        return self.lastTurnWithTake
+
     def MovePiece(self, row1, column1, row2, column2):
         if self.IsLegalMove(row1, column1, row2, column2):
             piece = self.GetPiece(row1, column1)
@@ -104,6 +107,8 @@ class Board():
                     self.piecesTaken.append(self.GetPieceVisual(row2 - 1, column2))
                     self.ChangePiece(row2 - 1, column2, Piece("none", 0))
             self.piecesTaken.append(self.GetPieceVisual(row2, column2))
+            if self.GetPieceVisual(row2, column2) == "-":
+                self.lastTurnWithTake = self.turn
             self.ChangePiece(row1, column1, Piece("none", 0))
             self.ChangePiece(row2, column2, piece)
             return True
