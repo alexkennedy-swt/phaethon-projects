@@ -164,13 +164,13 @@ class Board():
             elif piece.GetType() == "rook":
                 if row1 == row2:
                     direction = 1 if column2 > column1 else -1
-                    for i in range(row1 + direction, row2, direction):
-                        if self.GetPiece(i, column1).GetType() != "empty":
+                    for i in range(column1 + direction, column2, direction):
+                        if self.GetPiece(row1, i).GetType() != "empty":
                             legal = False
                 elif column1 == column2:
                     direction = 1 if row2 > row1 else -1
-                    for i in range(column1 + direction, column2, direction):
-                        if self.GetPiece(row1, i).GetType() != "empty":
+                    for i in range(row1 + direction, row2, direction):
+                        if self.GetPiece(i, column1).GetType() != "empty":
                             legal = False
                 else:
                     legal = False
@@ -187,12 +187,12 @@ class Board():
             elif piece.GetType() == "queen":
                 if row1 == row2:
                     direction = 1 if column2 > column1 else -1
-                    for i in range(row1 + direction, row2, direction):
-                        if self.GetPiece(i, column1).GetType() != "empty":
+                    for i in range(column1 + direction, column2, direction):
+                        if self.GetPiece(row1, i).GetType() != "empty":
                             legal = False
                 elif column1 == column2:
                     direction = 1 if row2 > row1 else -1
-                    for i in range(column1 + direction, column2, direction):
+                    for i in range(row1 + direction, row2, direction):
                         if self.GetPiece(row1, i).GetType() != "empty":
                             legal = False
                 elif abs(row2 - row1) == abs(column2 - column1):
