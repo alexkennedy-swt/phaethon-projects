@@ -93,6 +93,8 @@ class IntermediateWrapper(ChessWrapper):
             return ""
         elif self.board.IsCheck(self.colours[self.turn % 2]):
             return f"{self.colours[(self.turn + 1) % 2].capitalize()} wins by checkmate."
+        elif self.board.GetLastTurnWithTake() + 50 <= self.turn:
+            return "Draw by 50-move rule."
         else:
             return "Draw by stalemate."
 
