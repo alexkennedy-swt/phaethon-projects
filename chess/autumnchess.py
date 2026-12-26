@@ -170,7 +170,7 @@ class Board():
                 elif column1 == column2:
                     direction = 1 if row2 > row1 else -1
                     for i in range(row1 + direction, row2, direction):
-                        if self.GetPiece(row1, i).GetType() != "empty":
+                        if self.GetPiece(i, column1).GetType() != "empty":
                             legal = False
                 else:
                     legal = False
